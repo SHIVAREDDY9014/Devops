@@ -1,0 +1,34 @@
+
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#include<ctype.h> 
+int main()
+{
+    char op[10][3],arg1 [10] [3],arg2[10] [3], result[10][3], s[18],t[3], stack[15][3],gen[9][3]={"T1","T2","T3","T4","T5","T6","T7","T8","T9"};
+
+int i,j,k=0,p=0;
+
+printf("Enter the string in postfix notation\n"); 
+fflush(stdin); 
+scanf("%s",s); 
+printf("Given %s\n",s); 
+for(i=0;i<strlen(s);i++)
+{
+t[0]=s[i];
+t[1]='\0';
+if(isalnum(s[i]))
+strcpy(stack[k++],t);
+else
+{
+strcpy(op[p],t); 
+strcpy(arg2[p], stack[k -1]);
+strcpy(arg1 [p],stack[k-2]);
+strcpy(result[p],gen[p]);
+strcpy(stack[k-2],result[p]);p++,k--;
+}}
+
+printf("Required TAC code is:");
+for(i=0;i<p;i++)
+printf("\n%s:=%s%s%s", result[i],arg1 [i], op[i],arg2[i]); 
+}
